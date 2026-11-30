@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>dbachados | Garimpamos o melhor da internet para você comprar com desconto</title>
+    <!-- Carregando Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Carregando Fonte Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        pureblack: '#000000',
+                        carddark: '#121212',
+                        cardhover: '#181818',
+                        borderdark: '#262626',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #000000;
+            color: #FFFFFF;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        /* Barra de rolagem minimalista escura */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #000000;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #262626;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #404040;
+        }
+    </style>
+</head>
+<body class="bg-pureblack text-white min-h-screen flex flex-col selection:bg-white selection:text-black">
+
+    <!-- ==================== CABEÇALHO ==================== -->
+    <header class="border-b border-borderdark bg-pureblack/95 backdrop-blur-md sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col items-center justify-center relative">
+            
+            <!-- Botão Discreto de Administração no canto superior direito -->
+            <div class="w-full flex justify-end sm:absolute sm:right-6 sm:top-6 mb-2 sm:mb-0">
+                <button type="button" id="btn-admin-toggle" onclick="abrirModalAdmin()" class="flex items-center gap-2 text-xs font-medium text-neutral-400 hover:text-white border border-borderdark hover:border-white/50 bg-carddark px-3.5 py-2 rounded-full transition-all duration-200 cursor-pointer" title="Acesso do Administrador">
+                    <svg id="icon-lock" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                    </svg>
+                    <span id="txt-admin-status">Área do Dono</span>
+                </button>
+            </div>
+
+            <!-- Logotipo Central: Coroa Branca + "dbachados" abaixo -->
+            <a href="#" onclick="limparFiltros(); return false;" class="group flex flex-col items-center justify-center focus:outline-none">
+                <!-- Ícone SVG Minimalista da Coroa em Branco -->
+                <div class="p-2 rounded-2xl transition-transform duration-300 group-hover:scale-105">
+                    <svg class="w-11 h-11 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M2 7l4.5 5 5.5-7 5.5 7L22 7l-2 11H4L2 7z" fill="rgba(255,255,255,0.08)"/>
+                        <path d="M4 21h16"/>
+                        <circle cx="12" cy="3" r="1" fill="currentColor"/>
+                        <circle cx="2" cy="5" r="1" fill="currentColor"/>
+                        <circle cx="22" cy="5" r="1" fill="currentColor"/>
+                    </svg>
+                </div>
+                <span class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white -mt-1">dbachados</span>
+            </a>
+
+            <!-- Slogan Oficial -->
+            <p class="mt-2.5 text-center text-sm sm:text-base text-neutral-400 max-w-xl font-normal">
+                Garimpamos o melhor da internet para você comprar com desconto.
+            </p>
+        </div>
+    </header>
+
+    <!-- ==================== PAINEL DO ADMINISTRADOR (OCULTO POR PADRÃO) ==================== -->
+    <section id="painel-admin" class="hidden bg-carddark border-b border-white/25 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-borderdark">
+                <div>
+                    <div class="flex items-center gap-2.5">
+                        <span class="inline-block w-2.5 h-2.5 rounded-full bg-white animate-pulse"></span>
+                        <h2 class="text-xl font-bold text-white">Painel de Controle — dbachados</h2>
+                    </div>
+                    <p class="text-xs sm:text-sm text-neutral-400 mt-1">
+                        Cadastre, edite ou remova seus achados abaixo. Para publicar para todos no GitHub Pages, clique em <strong class="text-white">"Exportar Código para o GitHub"</strong>.
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <button type="button" onclick="abrirModalExportar()" class="bg-white text-black hover:bg-neutral-200 font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition flex items-center gap-2 shadow-lg shadow-white/5 cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                        </svg>
+                        Exportar Código para o GitHub
+                    </button>
+                    <button type="button" onclick="sairModoAdmin()" class="border border-borderdark hover:border-white/40 text-neutral-300 hover:text-white text-xs sm:text-sm px-4 py-2.5 rounded-xl transition cursor-pointer">
+                        Sair do Painel
+                    </button>
+                </div>
+            </div>
+
+            <!-- Formulário de Cadastro / Edição de Produto -->
+            <form id="form-produto" onsubmit="salvarProduto(event)" class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <input type="hidden" id="prod-id" value="">
+
+                <div class="sm:col-span-2">
+                    <label class="block text-xs font-medium text-neutral-300 mb-1.5">Título do Produto *</label>
+                    <input type="text" id="prod-titulo" required placeholder="Ex: Fone Bluetooth Cancelamento de Ruído" class="w-full bg-pureblack border border-borderdark focus:border-white rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-neutral-600 focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-neutral-300 mb-1.5">Loja / Plataforma *</label>
+                    <input type="text" id="prod-loja" required placeholder="Ex: Amazon, Shopee, Mercado Livre" class="w-full bg-pureblack border border-borderdark focus:border-white rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-neutral-600 focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-neutral-300 mb-1.5">Categoria *</label>
+                    <input type="text" id="prod-categoria" required placeholder="Ex: Eletrônicos, Casa, Moda" class="w-full bg-pureblack border border-borderdark focus:border-white rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-neutral-600 focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-neutral-300 mb-1.5">Preço Original (Opcional)</label>
+                    <input type="text" id="prod-preco-original" placeholder="Ex: R$ 299,90" class="w-full bg-pureblack border border-borderdark focus:border-white rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-neutral-600 focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-neutral-300 mb-1.5">Preço com Desconto *</label>
+                    <input type="text" id="prod-preco-desconto" required placeholder="Ex: R$ 149,90" class="w-full bg-pureblack border border-borderdark focus:border-white rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-neutral-600 focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-neutral-300 mb-1.5">Cupom (Opcional)</label>
+                    <input type="text" id="prod-cupom" placeholder="Ex: DBACHADOS10" class="w-full bg-pureblack border border-borderdark focus:border-white rounded-xl px-3.5 py-2.5 text-sm text-white uppercase placeholder-neutral-600 focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-neutral-300 mb-1.5">URL da Imagem do Produto *</label>
+                    <input type="url" id="prod-imagem" required placeholder="https://exemplo.com/foto.jpg" class="w-full bg-pureblack border border-borderdark focus:border-white rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-neutral-600 focus:outline-none">
+                </div>
+
+                <div class="sm:col-span-2 lg:col-span-3">
+                    <label class="block text-xs font-medium text-neutral-300 mb-1.5">Link de Compra / Afiliado *</label>
+                    <input type="url" id="prod-link" required placeholder="https://amzn.to/seu-link-afiliado" class="w-full bg-pureblack border border-borderdark focus:border-white rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-neutral-600 focus:outline-none">
+                </div>
+
+                <div class="flex items-end gap-2">
+                    <button type="submit" id="btn-salvar-produto" class="w-full bg-white text-black hover:bg-neutral-200 font-semibold text-sm py-2.5 px-4 rounded-xl transition cursor-pointer">
+                        + Adicionar Achado
+                    </button>
+                    <button type="button" id="btn-cancelar-edicao" onclick="resetarFormulario()" class="hidden border border-borderdark hover:border-white text-neutral-300 text-sm py-2.5 px-3 rounded-xl transition cursor-pointer" title="Cancelar Edição">
+                        ✕
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- ==================== CONTEÚDO PRINCIPAL (VITRINE) ==================== -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- Barra de Busca e Filtros (Exibida automaticamente quando houver produtos) -->
+        <div id="barra-filtros" class="hidden mb-8 flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+            <!-- Campo de Busca -->
+            <div class="relative flex-grow max-w-md">
+                <svg class="w-4 h-4 text-neutral-500 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                </svg>
+                <input type="text" id="input-busca" oninput="renderizarProdutos()" placeholder="Buscar produto, loja ou cupom..." class="w-full bg-carddark border border-borderdark focus:border-white rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-neutral-500 focus:outline-none transition">
+            </div>
+
+            <!-- Filtros por Categoria e Loja -->
+            <div class="flex flex-wrap gap-2.5">
+                <select id="filtro-categoria" onchange="renderizarProdutos()" class="bg-carddark border border-borderdark focus:border-white rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none cursor-pointer">
+                    <option value="">Todas as Categorias</option>
+                </select>
+
+                <select id="filtro-loja" onchange="renderizarProdutos()" class="bg-carddark border border-borderdark focus:border-white rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none cursor-pointer">
+                    <option value="">Todas as Lojas</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Estado Vazio (Padrão inicial sem produtos cadastrados) -->
+        <div id="estado-vazio" class="py-20 px-4 text-center border border-dashed border-borderdark rounded-3xl bg-carddark/40 max-w-2xl mx-auto my-6">
+            <div class="w-16 h-16 mx-auto mb-5 rounded-2xl bg-carddark border border-borderdark flex items-center justify-center">
+                <svg class="w-8 h-8 text-white/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2 7l4.5 5 5.5-7 5.5 7L22 7l-2 11H4L2 7z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 21h16"/>
+                </svg>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold text-white mb-2">
+                Nenhum achado publicado no momento.
+            </h2>
+            <p class="text-sm sm:text-base text-neutral-400 max-w-md mx-auto">
+                Volte em breve para conferir as novidades e os melhores descontos garimpados da internet!
+            </p>
+        </div>
+
+        <!-- Estado Sem Resultados na Busca -->
+        <div id="estado-sem-busca" class="hidden py-16 px-4 text-center border border-borderdark rounded-3xl bg-carddark/40 max-w-xl mx-auto">
+            <p class="text-lg font-semibold text-white mb-1">Nenhum produto encontrado para essa busca.</p>
+            <p class="text-sm text-neutral-400 mb-4">Tente buscar por outro termo ou limpe os filtros aplicados.</p>
+            <button type="button" onclick="limparFiltros()" class="bg-white text-black font-semibold text-xs px-4 py-2 rounded-xl hover:bg-neutral-200 transition cursor-pointer">
+                Limpar Filtros
+            </button>
+        </div>
+
+        <!-- Grade de Produtos -->
+        <div id="grade-produtos" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- Os cards de produtos serão inseridos aqui via JavaScript -->
+        </div>
+
+    </main>
+
+    <!-- ==================== RODAPÉ ==================== -->
+    <footer class="border-t border-borderdark bg-pureblack mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col items-center text-center">
+            <!-- Logotipo no Rodapé: Coroa Branca + "dbachados" abaixo -->
+            <div class="flex flex-col items-center justify-center mb-3">
+                <svg class="w-8 h-8 text-white mb-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 7l4.5 5 5.5-7 5.5 7L22 7l-2 11H4L2 7z" fill="rgba(255,255,255,0.08)"/>
+                    <path d="M4 21h16"/>
+                </svg>
+                <span class="text-lg font-bold tracking-tight text-white">dbachados</span>
+            </div>
+            
+            <p class="text-xs sm:text-sm text-neutral-400 max-w-md mb-4">
+                Garimpamos o melhor da internet para você comprar com desconto.
+            </p>
+            
+            <p class="text-xs text-neutral-600">
+                &copy; <span id="ano-atual"></span> dbachados. Todos os direitos reservados. Os preços e estoques podem variar de acordo com a loja parceira.
+            </p>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL LOGIN ADMINISTRADOR ==================== -->
+    <div id="modal-login" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-carddark border border-borderdark rounded-2xl max-w-sm w-full p-6 shadow-2xl">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-bold text-white">Área do Dono</h3>
+                <button type="button" onclick="fecharModalLogin()" class="text-neutral-400 hover:text-white p-1.5 rounded-lg transition cursor-pointer">✕</button>
+            </div>
+            <p class="text-xs text-neutral-400 mb-4">
+                Insira sua credencial de acesso para gerenciar os produtos da vitrine.
+            </p>
+            <form onsubmit="autenticarAdmin(event)">
+                <input type="password" id="input-senha-admin" required autocomplete="current-password" placeholder="Digite a senha" class="w-full bg-pureblack border border-borderdark focus:border-white rounded-xl px-3.5 py-2.5 text-sm text-white mb-3 focus:outline-none">
+                <p id="msg-erro-login" class="hidden text-xs text-white bg-neutral-900 border border-neutral-600 rounded-lg px-3 py-2 mb-3">
+                    Senha incorreta. Tente novamente.
+                </p>
+                <button type="submit" class="w-full bg-white text-black hover:bg-neutral-200 font-semibold text-sm py-2.5 rounded-xl transition cursor-pointer">
+                    Entrar no Painel
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL EXPORTAR CÓDIGO PARA GITHUB ==================== -->
+    <div id="modal-exportar" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-carddark border border-borderdark rounded-2xl max-w-3xl w-full p-6 shadow-2xl flex flex-col max-h-[90vh]">
+            <div class="flex justify-between items-center pb-4 border-b border-borderdark">
+                <div>
+                    <h3 class="text-lg font-bold text-white">Publicar Produtos no GitHub Pages</h3>
+                    <p class="text-xs text-neutral-400 mt-0.5">Como sites no GitHub Pages são estáticos, atualize o arquivo <code class="text-white">index.html</code> para que todos os visitantes vejam seus produtos.</p>
+                </div>
+                <button type="button" onclick="fecharModalExportar()" class="text-neutral-400 hover:text-white p-1.5 rounded-lg transition cursor-pointer">✕</button>
+            </div>
+
+            <div class="my-4 overflow-y-auto space-y-4 pr-1">
+                <!-- Opção 1: Arquivo Completo -->
+                <div class="bg-pureblack border border-borderdark rounded-xl p-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                        <span class="text-sm font-semibold text-white">Opção 1 (Mais Fácil): Copiar HTML Completo Atualizado</span>
+                        <button type="button" onclick="copiarHtmlCompleto()" id="btn-copiar-html" class="bg-white text-black hover:bg-neutral-200 font-semibold text-xs px-3.5 py-2 rounded-lg transition cursor-pointer">
+                            Copiar index.html Completo
+                        </button>
+                    </div>
+                    <p class="text-xs text-neutral-400">
+                        Clique no botão acima, abra seu arquivo <code class="text-neutral-200">index.html</code> no GitHub, apague tudo, cole o código copiado e clique em <strong>Commit changes</strong>.
+                    </p>
+                </div>
+
+                <!-- Opção 2: Apenas o array PRODUTOS_INICIAIS -->
+                <div class="bg-pureblack border border-borderdark rounded-xl p-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                        <span class="text-sm font-semibold text-white">Opção 2: Apenas o Trecho da Lista de Produtos</span>
+                        <button type="button" onclick="copiarTrechoProdutos()" id="btn-copiar-trecho" class="border border-white/40 hover:border-white text-white text-xs font-medium px-3.5 py-2 rounded-lg transition cursor-pointer">
+                            Copiar Trecho JS
+                        </button>
+                    </div>
+                    <p class="text-xs text-neutral-400 mb-3">
+                        Substitua a constante <code class="text-neutral-200">const PRODUTOS_INICIAIS = [...]</code> dentro da tag <code class="text-neutral-200">&lt;script&gt;</code> no seu <code class="text-neutral-200">index.html</code>:
+                    </p>
+                    <textarea id="textarea-exportacao" readonly rows="8" class="w-full bg-carddark border border-borderdark rounded-xl p-3 text-xs font-mono text-neutral-200 focus:outline-none"></textarea>
+                </div>
+            </div>
+
+            <div class="pt-3 border-t border-borderdark flex justify-end">
+                <button type="button" onclick="fecharModalExportar()" class="bg-neutral-800 hover:bg-neutral-700 text-white text-xs font-medium px-4 py-2 rounded-xl transition cursor-pointer">
+                    Fechar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== NOTIFICAÇÃO TOAST ==================== -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-white text-black font-semibold text-xs sm:text-sm px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2">
+            <svg class="w-4 h-4 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+            </svg>
+            <span id="toast-msg">Ação concluída!</span>
+        </div>
+    </div>
+
+    <!-- ==================== LÓGICA JAVASCRIPT ==================== -->
+    <script>
+        /**
+         * CONFIGURAÇÕES DO SITE DBACHADOS
+         * Para trocar a senha do administrador, gere o hash SHA-256 da nova senha
+         * (ex: no console do navegador ou em um gerador SHA-256 online) e substitua o valor abaixo:
+         */
+        const SENHA_ADMIN_HASH = "240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9";
+        const STORAGE_KEY = "dbachados_produtos_v1";
+
+        /**
+         * LISTA DE PRODUTOS PUBLICADOS NO GITHUB
+         * Inicia completamente vazia para visitantes.
+         * Quando você cadastrar produtos pelo painel e clicar em "Exportar Código para o GitHub",
+         * este array será preenchido automaticamente no código gerado.
+         */
+        // INICIO_PRODUTOS_GITHUB
+        const PRODUTOS_INICIAIS = [];
+        // FIM_PRODUTOS_GITHUB
+
+        // Estado da aplicação
+        let produtos = [];
+        let isAdmin = false;
+
+        // Inicialização ao carregar a página
+        document.addEventListener("DOMContentLoaded", () => {
+            document.getElementById("ano-atual").textContent = new Date().getFullYear();
+            carregarProdutos();
+            atualizarFiltrosDisponiveis();
+            renderizarProdutos();
+        });
+
+        /**
+         * Carrega os produtos publicados em PRODUTOS_INICIAIS ou rascunhos salvos no navegador
+         */
+        function carregarProdutos() {
+            try {
+                const salvosLocal = localStorage.getItem(STORAGE_KEY);
+                if (salvosLocal !== null) {
+                    produtos = JSON.parse(salvosLocal);
+                } else {
+                    produtos = [...PRODUTOS_INICIAIS];
+                }
+            } catch (e) {
+                console.error("Erro ao ler produtos:", e);
+                produtos = [...PRODUTOS_INICIAIS];
+            }
+        }
+
+        /**
+         * Salva no localStorage para visualização imediata durante edição
+         */
+        function salvarNoNavegador() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(produtos));
+            } catch (e) {
+                console.error("Erro ao salvar no navegador:", e);
+            }
+        }
+
+        /**
+         * Atualiza as opções dos seletores de Categoria e Loja com base nos produtos cadastrados
+         */
+        function atualizarFiltrosDisponiveis() {
+            const selectCat = document.getElementById("filtro-categoria");
+            const selectLoja = document.getElementById("filtro-loja");
+
+            const catAtual = selectCat.value;
+            const lojaAtual = selectLoja.value;
+
+            const categorias = [...new Set(produtos.map(p => p.categoria.trim()).filter(Boolean))].sort();
+            const lojas = [...new Set(produtos.map(p => p.loja.trim()).filter(Boolean))].sort();
+
+            selectCat.innerHTML = '<option value="">Todas as Categorias</option>' + 
+                categorias.map(c => `<option value="${escaparHtml(c)}">${escaparHtml(c)}</option>`).join("");
+            
+            selectLoja.innerHTML = '<option value="">Todas as Lojas</option>' + 
+                lojas.map(l => `<option value="${escaparHtml(l)}">${escaparHtml(l)}</option>`).join("");
+
+            selectCat.value = categorias.includes(catAtual) ? catAtual : "";
+            selectLoja.value = lojas.includes(lojaAtual) ? lojaAtual : "";
+        }
+
+        /**
+         * Renderiza a vitrine de produtos ou o estado vazio
+         */
+        function renderizarProdutos() {
+            const grade = document.getElementById("grade-produtos");
+            const estadoVazio = document.getElementById("estado-vazio");
+            const estadoSemBusca = document.getElementById("estado-sem-busca");
+            const barraFiltros = document.getElementById("barra-filtros");
+
+            // Se não existir nenhum produto cadastrado no sistema
+            if (produtos.length === 0) {
+                grade.innerHTML = "";
+                barraFiltros.classList.add("hidden");
+                estadoSemBusca.classList.add("hidden");
+                estadoVazio.classList.remove("hidden");
+                return;
+            }
+
+            // Há produtos cadastrados: exibe barra de filtros
+            estadoVazio.classList.add("hidden");
+            barraFiltros.classList.remove("hidden");
+
+            const termoBusca = document.getElementById("input-busca").value.toLowerCase().trim();
+            const filtroCat = document.getElementById("filtro-categoria").value;
+            const filtroLoja = document.getElementById("filtro-loja").value;
+
+            const filtrados = produtos.filter(prod => {
+                const matchBusca = !termoBusca || 
+                    prod.titulo.toLowerCase().includes(termoBusca) ||
+                    prod.loja.toLowerCase().includes(termoBusca) ||
+                    prod.categoria.toLowerCase().includes(termoBusca) ||
+                    (prod.cupom && prod.cupom.toLowerCase().includes(termoBusca));
+                
+                const matchCat = !filtroCat || prod.categoria === filtroCat;
+                const matchLoja = !filtroLoja || prod.loja === filtroLoja;
+
+                return matchBusca && matchCat && matchLoja;
+            });
+
+            if (filtrados.length === 0) {
+                grade.innerHTML = "";
+                estadoSemBusca.classList.remove("hidden");
+                return;
+            }
+
+            estadoSemBusca.classList.add("hidden");
+
+            grade.innerHTML = filtrados.map(prod => {
+                const temCupom = prod.cupom && prod.cupom.trim() !== "";
+                const temPrecoOriginal = prod.precoOriginal && prod.precoOriginal.trim() !== "";
+                const fallbackImg = `https://placehold.co/600x600/121212/FFFFFF?text=${encodeURIComponent(prod.loja || 'dbachados')}`;
+
+                return `
+                <article class="bg-carddark border border-borderdark hover:border-white/30 rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300 group">
+                    <div>
+                        <!-- Imagem do Produto com Badges -->
+                        <div class="relative aspect-square bg-neutral-900 overflow-hidden">
+                            <img 
+                                src="${escaparHtml(prod.imagem)}" 
+                                alt="${escaparHtml(prod.titulo)}"
+                                onerror="this.onerror=null; this.src='${fallbackImg}';"
+                                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                            >
+                            <!-- Badge da Loja -->
+                            <span class="absolute top-3 left-3 bg-black/85 backdrop-blur-md text-white border border-white/15 text-[11px] font-semibold px-2.5 py-1 rounded-lg">
+                                ${escaparHtml(prod.loja)}
+                            </span>
+                            <!-- Badge da Categoria -->
+                            <span class="absolute top-3 right-3 bg-white/10 backdrop-blur-md text-neutral-200 text-[11px] font-medium px-2.5 py-1 rounded-lg">
+                                ${escaparHtml(prod.categoria)}
+                            </span>
+                        </div>
+
+                        <!-- Informações do Produto -->
+                        <div class="p-5 pb-3">
+                            <h3 class="text-base font-semibold text-white line-clamp-2 leading-snug mb-3" title="${escaparHtml(prod.titulo)}">
+                                ${escaparHtml(prod.titulo)}
+                            </h3>
+
+                            <!-- Bloco de Preços -->
+                            <div class="mb-4">
+                                ${temPrecoOriginal ? `<span class="block text-xs text-neutral-500 line-through mb-0.5">${escaparHtml(prod.precoOriginal)}</span>` : ''}
+                                <div class="text-2xl font-extrabold text-white tracking-tight">
+                                    ${escaparHtml(prod.precoDesconto)}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ações (Cupom + Botão Comprar + Controles Admin) -->
+                    <div class="p-5 pt-0 space-y-2.5">
+                        ${temCupom ? `
+                        <button type="button" onclick="copiarCupom('${escaparHtml(prod.cupom)}', this)" class="w-full bg-pureblack hover:bg-neutral-900 border border-dashed border-neutral-500 hover:border-white text-white text-xs font-medium py-2.5 px-3 rounded-xl flex items-center justify-between transition group/cupom cursor-pointer">
+                            <span class="text-neutral-400">Cupom: <strong class="text-white tracking-wider ml-1">${escaparHtml(prod.cupom)}</strong></span>
+                            <span class="bg-white/10 group-hover/cupom:bg-white group-hover/cupom:text-black text-white px-2 py-0.5 rounded text-[11px] font-semibold transition">
+                                Copiar
+                            </span>
+                        </button>
+                        ` : ''}
+
+                        <a href="${escaparHtml(prod.link)}" target="_blank" rel="noopener noreferrer" class="w-full bg-white text-black hover:bg-neutral-200 font-bold text-sm py-3 px-4 rounded-xl flex items-center justify-center gap-2 transition shadow-md">
+                            <span>Comprar com Desconto</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                            </svg>
+                        </a>
+
+                        ${isAdmin ? `
+                        <div class="pt-2 mt-2 border-t border-borderdark flex items-center gap-2">
+                            <button type="button" onclick="editarProduto('${prod.id}')" class="flex-1 bg-neutral-800 hover:bg-neutral-700 text-white text-xs font-medium py-2 rounded-lg transition cursor-pointer">
+                                Editar
+                            </button>
+                            <button type="button" onclick="excluirProduto('${prod.id}')" class="flex-1 bg-neutral-900 hover:bg-white hover:text-black border border-borderdark text-neutral-300 text-xs font-medium py-2 rounded-lg transition cursor-pointer">
+                                Excluir
+                            </button>
+                        </div>
+                        ` : ''}
+                    </div>
+                </article>
+                `;
+            }).join("");
+        }
+
+        /**
+         * Copia o cupom de desconto para a área de transferência
+         */
+        function copiarCupom(codigo, botaoEl) {
+            copiarTextoSeguro(codigo);
+            const badge = botaoEl.querySelector("span:last-child");
+            if (badge) {
+                const textoOriginal = badge.textContent;
+                badge.textContent = "Copiado!";
+                badge.classList.add("bg-white", "text-black");
+                setTimeout(() => {
+                    badge.textContent = textoOriginal;
+                    badge.classList.remove("bg-white", "text-black");
+                }, 2000);
+            }
+            mostrarToast(`Cupom "${codigo}" copiado!`);
+        }
+
+        /**
+         * Limpa todos os filtros e a barra de busca
+         */
+        function limparFiltros() {
+            document.getElementById("input-busca").value = "";
+            document.getElementById("filtro-categoria").value = "";
+            document.getElementById("filtro-loja").value = "";
+            renderizarProdutos();
+        }
+
+        // ==================== FUNÇÕES DO PAINEL ADMINISTRATIVO ====================
+
+        function abrirModalAdmin() {
+            if (isAdmin) {
+                const painel = document.getElementById("painel-admin");
+                painel.classList.toggle("hidden");
+                return;
+            }
+            document.getElementById("msg-erro-login").classList.add("hidden");
+            document.getElementById("input-senha-admin").value = "";
+            document.getElementById("modal-login").classList.remove("hidden");
+            setTimeout(() => document.getElementById("input-senha-admin").focus(), 100);
+        }
+
+        function fecharModalLogin() {
+            document.getElementById("modal-login").classList.add("hidden");
+        }
+
+        /**
+         * Gera o hash SHA-256 em hexadecimal usando a Web Crypto API (crypto.subtle.digest)
+         */
+        async function gerarHashSHA256(texto) {
+            const encoder = new TextEncoder();
+            const data = encoder.encode(texto);
+            const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map(b => b.toString(16).padStart(2, "0")).join("");
+        }
+
+        async function autenticarAdmin(event) {
+            event.preventDefault();
+            try {
+                const senhaDigitada = document.getElementById("input-senha-admin").value.trim();
+                const hashDigitado = await gerarHashSHA256(senhaDigitada);
+
+                if (hashDigitado === SENHA_ADMIN_HASH) {
+                    isAdmin = true;
+                    fecharModalLogin();
+                    document.getElementById("painel-admin").classList.remove("hidden");
+                    document.getElementById("txt-admin-status").textContent = "Painel Ativo";
+                    document.getElementById("btn-admin-toggle").classList.add("border-white", "text-white");
+                    renderizarProdutos();
+                    mostrarToast("Modo administrador ativado.");
+                } else {
+                    document.getElementById("msg-erro-login").classList.remove("hidden");
+                    document.getElementById("input-senha-admin").select();
+                }
+            } catch (erro) {
+                console.error("Erro na validação de acesso:", erro);
+                document.getElementById("msg-erro-login").classList.remove("hidden");
+            }
+        }
+
+        function sairModoAdmin() {
+            isAdmin = false;
+            document.getElementById("painel-admin").classList.add("hidden");
+            document.getElementById("txt-admin-status").textContent = "Área do Dono";
+            document.getElementById("btn-admin-toggle").classList.remove("border-white", "text-white");
+            resetarFormulario();
+            renderizarProdutos();
+            mostrarToast("Você saiu do modo administrador.");
+        }
+
+        function salvarProduto(event) {
+            event.preventDefault();
+
+            const idEdicao = document.getElementById("prod-id").value;
+            const novoProduto = {
+                id: idEdicao || "prod_" + Date.now(),
+                titulo: document.getElementById("prod-titulo").value.trim(),
+                loja: document.getElementById("prod-loja").value.trim(),
+                categoria: document.getElementById("prod-categoria").value.trim(),
+                precoOriginal: document.getElementById("prod-preco-original").value.trim(),
+                precoDesconto: document.getElementById("prod-preco-desconto").value.trim(),
+                cupom: document.getElementById("prod-cupom").value.trim().toUpperCase(),
+                imagem: document.getElementById("prod-imagem").value.trim(),
+                link: document.getElementById("prod-link").value.trim()
+            };
+
+            if (idEdicao) {
+                const index = produtos.findIndex(p => p.id === idEdicao);
+                if (index !== -1) {
+                    produtos[index] = novoProduto;
+                    mostrarToast("Produto atualizado com sucesso!");
+                }
+            } else {
+                produtos.unshift(novoProduto);
+                mostrarToast("Novo achado adicionado à vitrine!");
+            }
+
+            salvarNoNavegador();
+            resetarFormulario();
+            atualizarFiltrosDisponiveis();
+            renderizarProdutos();
+        }
+
+        function editarProduto(id) {
+            const prod = produtos.find(p => p.id === id);
+            if (!prod) return;
+
+            document.getElementById("prod-id").value = prod.id;
+            document.getElementById("prod-titulo").value = prod.titulo;
+            document.getElementById("prod-loja").value = prod.loja;
+            document.getElementById("prod-categoria").value = prod.categoria;
+            document.getElementById("prod-preco-original").value = prod.precoOriginal || "";
+            document.getElementById("prod-preco-desconto").value = prod.precoDesconto;
+            document.getElementById("prod-cupom").value = prod.cupom || "";
+            document.getElementById("prod-imagem").value = prod.imagem;
+            document.getElementById("prod-link").value = prod.link;
+
+            document.getElementById("btn-salvar-produto").textContent = "Salvar Alterações";
+            document.getElementById("btn-cancelar-edicao").classList.remove("hidden");
+
+            document.getElementById("painel-admin").classList.remove("hidden");
+            document.getElementById("painel-admin").scrollIntoView({ behavior: "smooth" });
+        }
+
+        function excluirProduto(id) {
+            produtos = produtos.filter(p => p.id !== id);
+            salvarNoNavegador();
+            atualizarFiltrosDisponiveis();
+            renderizarProdutos();
+            mostrarToast("Produto removido.");
+        }
+
+        function resetarFormulario() {
+            document.getElementById("form-produto").reset();
+            document.getElementById("prod-id").value = "";
+            document.getElementById("btn-salvar-produto").textContent = "+ Adicionar Achado";
+            document.getElementById("btn-cancelar-edicao").classList.add("hidden");
+        }
+
+        // ==================== EXPORTAÇÃO PARA GITHUB ====================
+
+        function gerarTrechoProdutosJS() {
+            return `// INICIO_PRODUTOS_GITHUB\n        const PRODUTOS_INICIAIS = ${JSON.stringify(produtos, null, 4)};\n        // FIM_PRODUTOS_GITHUB`;
+        }
+
+        function abrirModalExportar() {
+            const trecho = gerarTrechoProdutosJS();
+            document.getElementById("textarea-exportacao").value = trecho;
+            document.getElementById("modal-exportar").classList.remove("hidden");
+        }
+
+        function fecharModalExportar() {
+            document.getElementById("modal-exportar").classList.add("hidden");
+        }
+
+        function copiarTrechoProdutos() {
+            const trecho = gerarTrechoProdutosJS();
+            copiarTextoSeguro(trecho);
+            mostrarToast("Trecho JS copiado para a área de transferência!");
+        }
+
+        function copiarHtmlCompleto() {
+            // Clona o documento atual para gerar o código fonte limpo
+            const docClone = document.documentElement.cloneNode(true);
+            
+            // Garante que o painel admin, modais e toast fiquem ocultos no HTML exportado
+            const painel = docClone.querySelector("#painel-admin");
+            if (painel) painel.classList.add("hidden");
+            
+            const modalLogin = docClone.querySelector("#modal-login");
+            if (modalLogin) modalLogin.classList.add("hidden");
+
+            const modalExportar = docClone.querySelector("#modal-exportar");
+            if (modalExportar) modalExportar.classList.add("hidden");
+
+            const statusBtn = docClone.querySelector("#txt-admin-status");
+            if (statusBtn) statusBtn.textContent = "Área do Dono";
+
+            const btnToggle = docClone.querySelector("#btn-admin-toggle");
+            if (btnToggle) btnToggle.classList.remove("border-white", "text-white");
+
+            // Limpa a grade renderizada dinamicamente para evitar duplicação ao carregar
+            const grade = docClone.querySelector("#grade-produtos");
+            if (grade) grade.innerHTML = "";
+
+            let htmlFinal = "<!DOCTYPE html>\n" + docClone.outerHTML;
+
+            // Substitui o bloco PRODUTOS_INICIAIS pelos produtos atuais
+            const regexBloco = /\/\/ INICIO_PRODUTOS_GITHUB[\s\S]*?\/\/ FIM_PRODUTOS_GITHUB/;
+            htmlFinal = htmlFinal.replace(regexBloco, gerarTrechoProdutosJS());
+
+            copiarTextoSeguro(htmlFinal);
+            mostrarToast("index.html completo copiado! Cole no seu GitHub.");
+        }
+
+        // ==================== UTILITÁRIOS ====================
+
+        function copiarTextoSeguro(texto) {
+            const tempTextarea = document.createElement("textarea");
+            tempTextarea.value = texto;
+            tempTextarea.style.position = "fixed";
+            tempTextarea.style.left = "-9999px";
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            try {
+                document.execCommand("copy");
+            } catch (err) {
+                console.error("Falha ao copiar texto:", err);
+            }
+            document.body.removeChild(tempTextarea);
+        }
+
+        function escaparHtml(str) {
+            if (!str) return "";
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        let toastTimeout;
+        function mostrarToast(mensagem) {
+            const toast = document.getElementById("toast");
+            const toastMsg = document.getElementById("toast-msg");
+            toastMsg.textContent = mensagem;
+            
+            toast.classList.remove("translate-y-20", "opacity-0");
+            toast.classList.add("translate-y-0", "opacity-100");
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove("translate-y-0", "opacity-100");
+                toast.classList.add("translate-y-20", "opacity-0");
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
